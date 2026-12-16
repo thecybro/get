@@ -6,8 +6,18 @@ char* read_file(const char *path);
 int put_to_file(const char *content, const char *path, const char *mode);
 
 int main(int argc, char *argv[]) {
-    if (argc == 0 || strcmp(argv[1], "-v")) {
-        printf("get v0.1.0");
+    if (argc <= 1) {
+        const char *arg0 = argv[0];
+        fprintf(stderr, "Usage: %s <options>\n\n", arg0);
+        fprintf(stderr, "%s --version (or -v)                  prints version\n", arg0);
+        fprintf(stderr, "%s <filename>                         prints content to terminal\n", arg0);
+        fprintf(stderr, "%s <filename> > <output_filename>     writes content to output_filename\n", arg0);
+        fprintf(stderr, "%s <filename> >> <output_filename>    appends content to output_filename\n", arg0);
+        return 1;
+    }
+
+    if (strcmp(argv[1], "-v") == 0 || strcmp(argv[1], "--version") == 0) {
+        printf("get v0.1.0\n");
         return 0;
     }
 
@@ -35,7 +45,7 @@ int main(int argc, char *argv[]) {
             perror("invalid argument (use '>' or '>>')");
         }        
     } else {
-        printf("%s", content);
+        printf("%s\n", content);
     }
 
     return 0;
